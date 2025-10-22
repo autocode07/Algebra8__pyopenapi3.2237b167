@@ -1,0 +1,5 @@
+email-validator==1.1.2
+pydantic==1.8.1
+ruamel.yaml==0.16.13
+ruamel.yaml.clib==0.2.2
+typing-extensions==3.7.4.3
