@@ -352,7 +352,7 @@ class PathsBuilder:
         # just "{name}".
         path = re.sub(
             "{([^}]*)}",
-            lambda mo: "{" + mo.group(1).split(':')[0] + "}",
+            lambda mo: mo.group(1).split(':')[0] + "{" + "}",
             cls.path
         )
 
