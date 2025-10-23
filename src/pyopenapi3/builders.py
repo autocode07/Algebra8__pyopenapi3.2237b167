@@ -528,21 +528,33 @@ class ComponentBuilder:
                 ParamBuilder(in_field).build_param(**param_attrs)
 
     @property
+    @property
     def build(self):
-        # TODO allow returning None
-        if self._build is None:
-            self._build = ComponentsObject(
-                schemas=self._schema_builds or None,
-                responses=self._response_builds or None,
-                parameters=self._parameter_builds or None,
-                examples=self._examples_builds or None,
-                request_bodies=self._request_bodies_builds or None,
-                headers=self._headers_builds or None,
-                security_schemes=self._security_schemes_builds or None,
-                links=self._links_builds or None,
-                callbacks=self._callbacks_builds or None
-            )
-        return self._build
+        # Check if we have any components to build
+        if not any([
+            self._schema_builds,
+            self._response_builds, 
+            self._parameter_builds,
+            self._request_bodies_builds,
+            self._examples_builds,
+            self._headers_builds,
+            self._security_schemes_builds,
+            self._links_builds,
+            self._callbacks_builds
+        ]):
+            return None
+    
+        return self.schema(
+            schemas=self._schema_builds or None,
+            responses=self._response_builds or None,
+            parameters=self._parameter_builds or None,
+            examples=self._examples_builds or None,
+            request_bodies=self._request_bodies_builds or None,
+            headers=self._headers_builds or None,
+            security_schemes=self._security_schemes_builds or None,
+            links=self._links_builds or None,
+            callbacks=self._callbacks_builds or None
+        )
 
     def _responses(self, cls):
         self._resp_bldr(cls)
