@@ -337,32 +337,20 @@ class PathsBuilder:
         self.build = None
 
     def __call__(self, cls):
-        methods = {
-            func_name: func for func_name, func in cls.__dict__.items()
-            if func_name in self._methods
-        }
-
+        # Extract HTTP methods from the class
+        methods = {name: method for name, method in cls.__dict__.items() 
+                   if name in self._methods and callable(method)}
+    
+        # Build the path item using PathItemBuilder
         self._pathitem_bldr(cls, methods)
-
-        path_items = BuilderBus.path_items[cls]
-
-        # In the case that cls's path contains formatted params,
-        # such as "/users/{id:Int64}", we need to parse out the
-        # acceptable parts: that is, Open API doesn't want "{name:type}",
-        # just "{name}".
-        path = re.sub(
-            "{([^}]*)}",
-            lambda mo: "{" + mo.group(1).split(':')[0] + "}",
-            cls.path
-        )
-
-        if path_items:
-            path_item = path_items.popleft()
-            if self.build is None:
-                self.build = {path: path_item}
-            else:
-                self.build[path] = path_item
-
+    
+        # Get the built path item from the bus
+        path_item = BuilderBus.path_items[cls]
+        if path_item:
+            path_item_obj = path_item.popleft()
+            # Store in paths bus using the class's path
+            BuilderBus.paths[cls.path] = path_item_obj
+    
         return cls
 
 
