@@ -558,31 +558,6 @@ class ComponentBuilder:
             rqbody = rqbodies.popleft()
             self._request_bodies_builds[cls.__name__] = rqbody
 
-    def _field(self, func=None, /, **kwargs):
-
-        if func is not None:
-            BuilderBus.schema_fields[func] = {}
-            self._fields_used.add(func)
-            return func
-
-        # Note, there is no good reason for why we can't just dump
-        # the functions and any attrs (i.e. {} or kwargs), into a
-        # dict hosted by ComponentsBuilder, and flushing the dict
-        # after using it (note this is important, or else fields on
-        # older components will be used for the current iteration).
-        #
-        # However, by using BuilderBus, we can try to piece out some
-        # patterns to generalize this methodology. It may also read
-        # easier for any other dev since it does match the pattern we've
-        # been using thus far.
-
-        def wrapper(_f):
-            BuilderBus.schema_fields[_f] = kwargs
-            self._fields_used.add(_f)
-            return _f
-
-        return wrapper
-
 
 # TODO Security Requirement Object.
 class SecurityBuilder:
