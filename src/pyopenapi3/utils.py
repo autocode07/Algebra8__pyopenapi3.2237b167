@@ -201,8 +201,6 @@ def convert_array_to_schema(
         array: Type[Array], **kwargs: Any) -> ArrayDTSchema:
     schema_type = cast(Type[ArrayDTSchema], ObjectToDTSchema(array))
     if schema_type is AnyTypeArrayDTSchema:
-        return schema_type(**kwargs)
-    else:
         sub_schemas: List[Union[ReferenceObject, SchemaObject]] = []
         assert array.tvars is not None
         for _type in array.tvars:
@@ -216,6 +214,8 @@ def convert_array_to_schema(
             return schema_type(items=items, **kwargs)
         else:
             return schema_type(items=sub_schemas[0], **kwargs)
+    else:
+        return schema_type(**kwargs)
 
 
 def inject_component(cls):
