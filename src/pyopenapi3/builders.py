@@ -280,14 +280,6 @@ class ParamBuilder:
     _field_keys.add('schema')
     _allowable_in_fields = {'path', 'query', 'header', 'cookie'}
 
-    def __init__(self, __in):
-        if __in not in self._allowable_in_fields:
-            raise ValueError(
-                f"{__in} is not an acceptable `in-field`. "
-                f"Choices are {list(self._allowable_in_fields)}"
-            )
-        self.__in = __in
-
     def __call__(self, **kwargs):
 
         def wrapper(_f):
