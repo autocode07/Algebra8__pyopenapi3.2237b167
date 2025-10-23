@@ -117,20 +117,6 @@ class ResponseBuilder:
 
         assert responses is not None
         assert sub is not None
-        for response in responses:
-            if isinstance(response, Response):
-                _response = response.as_dict()
-            else:
-                _response = response
-            content = build_mediatype_schema_from_content(
-                _response.get('content')
-            )
-            _response['content'] = content
-
-            BuilderBus.responses[sub] = (
-                _response.get('status'),
-                ResponseObject(**_response)
-            )
 
 
 class OperationBuilder:
