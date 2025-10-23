@@ -286,7 +286,6 @@ class ParamBuilder:
                 f"{__in} is not an acceptable `in-field`. "
                 f"Choices are {list(self._allowable_in_fields)}"
             )
-        self.__in = __in
 
     def __call__(self, **kwargs):
 
