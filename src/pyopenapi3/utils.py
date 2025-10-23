@@ -187,8 +187,7 @@ def create_schema(
 
 
 def convert_objects_to_schema(obj: Type[Component]) -> ReferenceObject:
-    # Any non-reference object should be created by the
-    # Components builder.
+    """TODO: Implement this function"""
     return create_reference(obj.__name__)
 
 
